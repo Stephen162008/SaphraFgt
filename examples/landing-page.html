@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saphra Agent Landing Page</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #070a12;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+    .shell { width: min(1120px, 92%); margin: auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #8b5cf6, #22d3ee);
+      display: grid; place-items: center;
+      box-shadow: 0 10px 30px rgba(34,211,238,.25);
+    }
+    nav { display: flex; gap: 22px; color: #cbd5e1; }
+    nav a { color: inherit; text-decoration: none; font-size: 14px; }
+    .hero {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center;
+      min-height: 78vh;
+    }
+    .badge {
+      display: inline-flex; gap: 8px; align-items: center;
+      border: 1px solid rgba(148,163,184,.25); border-radius: 999px;
+      padding: 8px 14px; color: #c4b5fd; background: rgba(139,92,246,.09);
+      font-size: 14px; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(42px, 8vw, 78px); line-height: .98; letter-spacing: -0.06em; }
+    .gradient { background: linear-gradient(135deg, #fff, #93c5fd, #c084fc); -webkit-background-clip: text; color: transparent; }
+    .lead { margin: 22px 0 32px; color: #cbd5e1; max-width: 620px; font-size: 18px; }
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      border: 0; border-radius: 14px; padding: 14px 18px; font-weight: 750;
+      cursor: pointer; transition: .2s ease; font-size: 15px;
+    }
+    .btn.primary { background: #f8fafc; color: #09090b; }
+    .btn.secondary { background: rgba(15,23,42,.9); color: #f8fafc; border: 1px solid rgba(148,163,184,.24); }
+    .btn:hover { transform: translateY(-2px); }
+    .panel {
+      background: linear-gradient(180deg, rgba(15,23,42,.95), rgba(15,23,42,.58));
+      border: 1px solid rgba(148,163,184,.18); border-radius: 28px;
+      padding: 22px; box-shadow: 0 30px 80px rgba(0,0,0,.35);
+    }
+    .window { border-radius: 20px; overflow: hidden; background: #020617; border: 1px solid rgba(148,163,184,.18); }
+    .bar { display: flex; gap: 7px; padding: 14px; background: rgba(15,23,42,.86); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #64748b; }
+    pre { padding: 22px; color: #a7f3d0; overflow: auto; font-size: 14px; min-height: 340px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+    .stat { background: rgba(255,255,255,.05); border: 1px solid rgba(148,163,184,.16); border-radius: 18px; padding: 18px; }
+    .stat strong { display: block; font-size: 24px; }
+    .stat span { color: #94a3b8; font-size: 13px; }
+    @media (max-width: 860px) {
+      nav { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 30px 0 70px; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><div class="brand-mark">✦</div><span>SaphraFgt</span></div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#download">Ollama</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section>
+        <div class="badge">Local AI Coding Assistant · 8B</div>
+        <h1>Build frontend UI faster with <span class="gradient">SaphraFgt 1.0</span></h1>
+        <p class="lead">A fine-tuned coding model for HTML, CSS, JavaScript, responsive layouts, bug fixing, and complete code generation.</p>
+        <div class="actions">
+          <button class="btn primary" id="copyBtn">Copy Ollama Command</button>
+          <button class="btn secondary" onclick="document.querySelector('#features').scrollIntoView({behavior:'smooth'})">See Features</button>
+        </div>
+        <div class="stats" id="benchmarks">
+          <div class="stat"><strong>36.6%</strong><span>HumanEval Pass@1</span></div>
+          <div class="stat"><strong>41.5%</strong><span>MBPP Pass@1</span></div>
+          <div class="stat"><strong>4.9GB</strong><span>Ollama Q4_K_M</span></div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div class="window">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <pre><code>ollama run SaphraFgt/saphrafgt-1-0-8b
+
+&gt; Create a responsive dashboard
+
+SaphraFgt generates:
+- semantic HTML
+- responsive CSS grid
+- interactive JavaScript
+- clean reusable structure</code></pre>
+        </div>
+      </aside>
+    </main>
+
+    <section id="features" style="padding: 60px 0 90px;">
+      <h2 style="font-size: 34px; margin-bottom: 18px;">Frontend-focused capabilities</h2>
+      <p style="color:#cbd5e1; max-width:700px;">Generate landing pages, dashboards, forms, e-commerce layouts, UI components, and JavaScript interactions with simple prompts.</p>
+    </section>
+  </div>
+
+  <script>
+    const command = 'ollama run SaphraFgt/saphrafgt-1-0-8b';
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(command);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy Ollama Command', 1500);
+    });
+  </script>
+</body>
+</html>

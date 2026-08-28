@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saphra Analytics Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, system-ui, sans-serif; background: #f3f4f6; color: #111827; }
+    .layout { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+    aside { background: #111827; color: #fff; padding: 24px; }
+    .logo { font-size: 22px; font-weight: 800; margin-bottom: 30px; }
+    .nav { display: grid; gap: 10px; }
+    .nav button { background: transparent; border: 0; color: #cbd5e1; text-align: left; padding: 12px; border-radius: 12px; cursor: pointer; }
+    .nav button.active, .nav button:hover { background: #1f2937; color: #fff; }
+    main { padding: 28px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 16px; }
+    .search { flex: 1; max-width: 420px; }
+    .search input { width: 100%; padding: 13px 16px; border-radius: 14px; border: 1px solid #d1d5db; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .card, .chart, .table-card { background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 12px 30px rgba(15,23,42,.06); }
+    .card span { color: #6b7280; font-size: 14px; }
+    .card strong { display: block; font-size: 30px; margin-top: 8px; }
+    .grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: 16px; }
+    .bars { display: flex; align-items: end; gap: 12px; height: 260px; padding-top: 24px; }
+    .bar { flex: 1; background: linear-gradient(180deg, #6366f1, #22c55e); border-radius: 12px 12px 0 0; min-height: 30px; position: relative; }
+    .bar::after { content: attr(data-label); position: absolute; bottom: -26px; left: 50%; transform: translateX(-50%); color: #6b7280; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+    th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid #e5e7eb; }
+    .status { padding: 4px 9px; border-radius: 999px; font-size: 12px; background: #dcfce7; color: #166534; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { display: none; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } .topbar { flex-direction: column; align-items: stretch; } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="logo">SaphraDash</div>
+      <div class="nav">
+        <button class="active">Overview</button>
+        <button>Projects</button>
+        <button>Traffic</button>
+        <button>Settings</button>
+      </div>
+    </aside>
+    <main>
+      <div class="topbar">
+        <div><h1>Dashboard</h1><p style="color:#6b7280">Monitor frontend model usage and quality.</p></div>
+        <div class="search"><input id="search" placeholder="Search projects..." /></div>
+      </div>
+      <section class="cards">
+        <div class="card"><span>Downloads</span><strong>2,481</strong></div>
+        <div class="card"><span>Pass Rate</span><strong>41.5%</strong></div>
+        <div class="card"><span>Tasks</span><strong>378</strong></div>
+        <div class="card"><span>Latency</span><strong>Fast</strong></div>
+      </section>
+      <section class="grid">
+        <div class="chart">
+          <h2>Weekly Usage</h2>
+          <div class="bars" id="bars"></div>
+        </div>
+        <div class="table-card">
+          <h2>Recent Runs</h2>
+          <table>
+            <thead><tr><th>Task</th><th>Status</th></tr></thead>
+            <tbody id="runs"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const data = [45, 60, 38, 72, 88, 64, 91];
+    const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const bars = document.getElementById('bars');
+    data.forEach((value, i) => {
+      const div = document.createElement('div');
+      div.className = 'bar';
+      div.style.height = value + '%';
+      div.dataset.label = days[i];
+      bars.appendChild(div);
+    });
+    const tasks = ['Landing page', 'Cart bug fix', 'Responsive cards', 'Dashboard UI'];
+    const runs = document.getElementById('runs');
+    tasks.forEach(task => {
+      runs.innerHTML += `<tr><td>${task}</td><td><span class="status">passed</span></td></tr>`;
+    });
+  </script>
+</body>
+</html>
