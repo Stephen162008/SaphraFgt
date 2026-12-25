@@ -4,9 +4,9 @@ SaphraFgt 1.0 8B is a fine-tuned Meta Llama 3.1 8B coding model developed by **S
 
 > Ollama model: `SaphraFgt/saphrafgt-1-0-8b`
 
-## Quick Start
+## Quick Start 
 
-```bash
+```bash this runs model:
 ollama run SaphraFgt/saphrafgt-1-0-8b
 ```
 
